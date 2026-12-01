@@ -1,0 +1,78 @@
+/* Design tokens. Components use these variables, never raw colours. */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-tint: #fff4ec;
+  --color-surface: #ffffff;
+  --color-text: #14213d;
+  --color-muted: #5a6478;
+  --color-border: #ece7e2;
+  --color-primary: #ff6b35; /* mango */
+  --color-secondary: #d81159; /* dragon fruit */
+  --color-accent: #8fc93a; /* lime */
+  --color-on-accent: #14213d;
+  --color-badge-out-bg: #fde7ef;
+  --color-badge-out-text: #b0124d;
+  --shadow-card: 0 2px 6px rgb(20 33 61 / 6%);
+  --shadow-card-hover: 0 10px 28px rgb(255 107 53 / 18%);
+
+  --radius-card: 22px;
+  --radius-swatch: 16px;
+  --radius-pill: 999px;
+  --page-max-width: 920px;
+  --page-gutter: clamp(16px, 4vw, 40px);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f1626;
+    --color-bg-tint: #1a1a30;
+    --color-surface: #18223a;
+    --color-text: #f3f5fa;
+    --color-muted: #a6b0c4;
+    --color-border: #26314b;
+    --color-primary: #ff8c5a;
+    --color-secondary: #ff4f8b;
+    --color-accent: #a6dd5a;
+    --color-badge-out-bg: #3d1a2b;
+    --color-badge-out-text: #ff9dbd;
+    --shadow-card: 0 2px 6px rgb(0 0 0 / 30%);
+    --shadow-card-hover: 0 10px 28px rgb(0 0 0 / 50%);
+
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.15;
+}

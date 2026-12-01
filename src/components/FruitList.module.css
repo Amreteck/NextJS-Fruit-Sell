@@ -1,0 +1,42 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cycle placeholder colours across cards until real images exist. */
+.list > li:nth-child(5n + 1) {
+  --swatch-from: #f6a94b;
+  --swatch-to: #e4572e;
+}
+
+.list > li:nth-child(5n + 2) {
+  --swatch-from: #c0467f;
+  --swatch-to: #6b2d6e;
+}
+
+.list > li:nth-child(5n + 3) {
+  --swatch-from: #8fc46a;
+  --swatch-to: #2f6f4e;
+}
+
+.list > li:nth-child(5n + 4) {
+  --swatch-from: #f2d064;
+  --swatch-to: #d98b2b;
+}
+
+.list > li:nth-child(5n + 5) {
+  --swatch-from: #ef7d8f;
+  --swatch-to: #b8324f;
+}
+
+.empty {
+  padding: 48px 24px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-muted);
+  text-align: center;
+}

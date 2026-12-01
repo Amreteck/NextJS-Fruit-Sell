@@ -1,0 +1,42 @@
+.page {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 64px) var(--page-gutter) 80px;
+}
+
+.header {
+  margin-bottom: clamp(28px, 5vw, 48px);
+  padding: clamp(24px, 5vw, 40px);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-tint);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.titleHighlight {
+  color: var(--color-primary);
+}
+
+.intro {
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
