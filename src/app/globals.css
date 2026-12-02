@@ -10,6 +10,7 @@
   --color-secondary: #d81159; /* dragon fruit */
   --color-accent: #8fc93a; /* lime */
   --color-on-accent: #14213d;
+  --color-on-swatch: rgb(255 255 255 / 95%);
   --color-badge-out-bg: #fde7ef;
   --color-badge-out-text: #b0124d;
   --shadow-card: 0 2px 6px rgb(20 33 61 / 6%);

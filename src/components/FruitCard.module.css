@@ -47,10 +47,10 @@
   border-radius: var(--radius-swatch);
   background: linear-gradient(
     135deg,
-    var(--swatch-from, #f6a94b),
-    var(--swatch-to, #e4572e)
+    var(--swatch-from, var(--color-primary)),
+    var(--swatch-to, var(--color-secondary))
   );
-  color: rgb(255 255 255 / 95%);
+  color: var(--color-on-swatch);
   font-size: clamp(2.25rem, 6vw, 3.5rem);
   font-weight: 900;
 }

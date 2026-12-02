@@ -27,16 +27,27 @@ Commands:
 - `npm run build`: production build (run before calling work done)
 - `npm run lint`: ESLint
 
+### Local machine notes (Windows)
+
+- Node.js is a portable install at `%LOCALAPPDATA%\Programs\node-v26.14.0-win-x64` (on the user PATH). A shell opened before PATH was updated won't find `npm`; refresh `$env:Path` from the Machine and User values.
+- `.claude/launch.json` starts the dev server for the Claude desktop app's browser pane using that absolute `node.exe` path. Update it if Node moves or on another machine.
+- Stop the dev server before `npm run build`; both write to `.next/`.
+- Windows PowerShell 5.1 splits native-command arguments containing double quotes, so a `git commit -m` message with `"` in it breaks. Write the message to a file and use `git commit -F <file>`.
+
 ## Structure
 
 ```
 src/
   app/
-    layout.tsx          # root layout: <html>, <body>, site title
-    page.tsx            # front page (server component), lists fruit
+    globals.css         # design tokens (light + dark) and base element styles
+    layout.tsx          # root layout: <html>/<body>, metadata, Nunito font, imports globals.css
+    page.tsx            # front page (server component): header + fruit list
+    page.module.css     # page container and header styles
   components/
-    FruitList.tsx       # renders a <ul> of FruitCard
-    FruitCard.tsx       # one fruit: name, origin, price, description, stock
+    FruitList.tsx       # renders a <ul> of FruitCard, or the empty message
+    FruitList.module.css  # list column + per-position placeholder colours
+    FruitCard.tsx       # one fruit row: placeholder, name, price, origin, season, stock, description
+    FruitCard.module.css  # row layout, placeholder, price, out-of-stock styles
   lib/
     types.ts            # Fruit type
     format.ts           # formatPrice(priceCents, unit)
@@ -75,7 +86,7 @@ export type Fruit = {
 ## Styling
 
 - **No Tailwind or UI libraries.** Use CSS Modules (`Component.module.css` beside `Component.tsx`) plus `src/app/globals.css`.
-- **Use the design tokens** (`--color-*`, `--radius-*`, `--shadow-*`, `--page-*`) defined on `:root` in `globals.css`. Don't hard-code colours in component CSS; add a token instead. Every colour token has a dark-mode value under `@media (prefers-color-scheme: dark)`, so keep both in sync.
+- **Use the design tokens** (`--color-*`, `--radius-*`, `--shadow-*`, `--page-*`) defined on `:root` in `globals.css`. Don't hard-code colours in component CSS; add a token instead. Most colour tokens have a dark-mode value under `@media (prefers-color-scheme: dark)`; when you add or change one, decide whether it needs a dark value too. The one allowed exception is the placeholder gradient colours in `FruitList.module.css` (see below); they are temporary and go away when real images arrive.
 - **Look and feel:** bold tropical and playful. Mango (`--color-primary`), dragon-fruit magenta (`--color-secondary`) and lime (`--color-accent`) on white, with a navy dark mode.
 - **Fonts:** a single rounded family, Nunito, loaded with `next/font/google` in `layout.tsx` and exposed as `--font-body`. Headings use heavy weights (800–900) rather than a second font.
 - **Layout** must work from 320px phone width up. Fruit is shown as horizontal list rows (picture left, details right; 96px picture on phones, 160px from 600px wide) in a column capped at `--page-max-width`.
