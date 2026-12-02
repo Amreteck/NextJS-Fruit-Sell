@@ -27,6 +27,10 @@ Commands:
 - `npm run build`: production build (run before calling work done)
 - `npm run lint`: ESLint
 
+### Project skills
+
+- `/branch [name]` (`.claude/skills/branch/SKILL.md`): switches to a git branch. It asks how to handle uncommitted changes (stash, bring along, commit, or cancel), tracks a branch that only exists on `origin`, offers to create a missing one, and flags when `npm install` is needed. It never discards changes. Only the user starts it.
+
 ### Local machine notes (Windows)
 
 - Node.js is a portable install at `%LOCALAPPDATA%\Programs\node-v26.14.0-win-x64` (on the user PATH). A shell opened before PATH was updated won't find `npm`; refresh `$env:Path` from the Machine and User values.
